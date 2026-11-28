@@ -1,0 +1,21 @@
+[package]
+name = "mem_opt"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency LD_PRELOAD memory profiler and thread-local slab-caching allocator for Linux"
+license = "MIT"
+
+[lib]
+name = "mem_opt"
+# "cdylib" => libmem_opt.so for LD_PRELOAD, "rlib" => tests
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
